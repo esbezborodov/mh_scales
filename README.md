@@ -13,7 +13,7 @@ warns the operator, who levels it with the adjustable feet.
 
 ## Features
 
-- Weighing range 0.03–12 kg with 1 g display resolution
+- Designed for a weighing range of 0.03–12 kg with 1 g display resolution
 - Cumulative tare: each press of Tare adds the current load to the tare, Zero clears it
 - Tilt detection with a 3-axis accelerometer and a warning indicator
 - 16×2 character LCD on the I2C bus
@@ -21,12 +21,12 @@ warns the operator, who levels it with the adjustable feet.
 - 3D-printed ABS enclosure with adjustable feet and a steel stiffening plate
 - 5 V USB power through a panel connector wired to the PCB
 
-## Specifications
+## Design specifications
 
 | Parameter            | Value                                   |
 |----------------------|-----------------------------------------|
 | Weighing range       | 0.03–12 kg                              |
-| Maximum error        | ±2 g                                    |
+| Maximum permissible error | ±2 g                               |
 | Display resolution   | 1 g                                     |
 | Accuracy class       | III (GOST R 53228-2008, OIML R 76-1)    |
 | Power supply         | 5 V DC, USB                             |
@@ -34,6 +34,8 @@ warns the operator, who levels it with the adjustable feet.
 | Overall dimensions   | within 300 × 300 × 200 mm               |
 
 The full list of requirements is in [docs/requirements.md](docs/requirements.md).
+The [thesis prototype test report](docs/thesis-test-results.md) covers reference loads from
+50 g to 1 kg and records the tare and tilt-warning checks with the original Keil firmware.
 
 ## Hardware
 
@@ -90,6 +92,7 @@ Folders are added as the corresponding part of the project is published.
 - [x] Schematic and bill of materials
 - [x] PCB
 - [x] Enclosure
+- [x] Thesis prototype test report
 - [ ] Firmware: GCC build and flashing tool
 - [ ] Firmware: drivers and application
 - [ ] Signal processing, calibration and tilt compensation
