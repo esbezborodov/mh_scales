@@ -56,6 +56,11 @@ The block diagram, schematic, bill of materials, pin assignment and PCB are in
 The [enclosure documentation](enclosure/README.md) includes the device assembly drawing,
 parts specification, STEP models, and STL files for printing.
 
+## Firmware
+
+The [firmware guide](firmware/README.md) covers the MH1706 GCC build, external SDK
+setup, UART flashing, and checks on the prototype.
+
 ## Project history
 
 The scale was my bachelor's thesis at Bauman Moscow State Technical University
@@ -79,8 +84,7 @@ mh_scales/
 ├── docs/          requirements, photos, test results
 ├── hardware/      block diagram, schematic, BOM, PCB, GOST drawings (PDF)
 ├── enclosure/     STEP and STL models, assembly drawing
-├── firmware/      MH1706 firmware (C, GCC, CMake)
-└── tools/         UART flashing utility
+└── firmware/      MH1706 firmware (C, GCC, CMake)
 ```
 
 Folders are added as the corresponding part of the project is published.
@@ -93,8 +97,9 @@ Folders are added as the corresponding part of the project is published.
 - [x] PCB
 - [x] Enclosure
 - [x] Thesis prototype test report
-- [ ] Firmware: GCC build and flashing tool
-- [ ] Firmware: drivers and application
+- [x] Firmware: GCC build, drivers and application
+- [x] Firmware: UART flashing instructions
+- [ ] Firmware: smoke test on the prototype
 - [ ] Signal processing, calibration and tilt compensation
 - [ ] Test results, v1.0
 
