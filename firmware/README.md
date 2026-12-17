@@ -30,21 +30,20 @@ relocates the 42-entry vector table, initializes RAM, and enters the application
 `main`. The build reserves 128 KiB for the image and 16 KiB of the 32 KiB SRAM for
 the stack. SysTick times the application delays independently of compiler optimization.
 
-## Flash over UART
+## Flash with the MegaHunt Windows tool
 
-Use the `mh_flash_util/mh_isp.py` utility from the GCC reference project. It requires
-Python 3 and `pyserial`.
+Use the manufacturer's `MH_ISPTool.exe` on Windows. The tool programs the MH1706 through
+its UART bootloader. Use the `build/release/mh_scales.bin` image from the GCC build.
 
-1. Connect the 3.3 V UART adapter to XS4 with a shared ground and crossed RX/TX.
+1. Connect a 3.3 V USB–UART adapter to XS4 with shared ground and crossed RX/TX.
    The [hardware documentation](../hardware/README.md#mcu-pin-assignment) lists the pins.
-2. Fit the SW2 boot jumper. Start the command below and reset the board when the tool
-   asks for a reset.
-3. After programming, remove the jumper and reset the board for normal operation.
-
-```sh
-python3 /path/to/reference-project/mh_flash_util/mh_isp.py \
-  build/release/mh_scales.bin --address 0x00800200 --port /dev/ttyUSB0
-```
+2. Fit the SW2 boot jumper. In `MH_ISPTool.exe`, select the adapter's COM port, open the
+   connection, and choose `mh_scales.bin` in the firmware panel.
+3. Set the BIN load address to `0x00800200`. Leave **Erase All Sectors** unchecked and
+   select **Load Firmware**. If the tool waits for the bootloader, reset the board with
+   SW2 still fitted.
+4. Wait for the tool to report **Firmware updated**. Remove the jumper and reset the
+   board to run the application.
 
 ## Prototype check
 

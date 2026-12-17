@@ -59,7 +59,7 @@ parts specification, STEP models, and STL files for printing.
 ## Firmware
 
 The [firmware guide](firmware/README.md) covers the MH1706 GCC build, external SDK
-setup, UART flashing, and checks on the prototype.
+setup, programming with the MegaHunt Windows tool, and checks on the prototype.
 
 ## Project history
 
@@ -98,7 +98,7 @@ Folders are added as the corresponding part of the project is published.
 - [x] Enclosure
 - [x] Thesis prototype test report
 - [x] Firmware: GCC build, drivers and application
-- [x] Firmware: UART flashing instructions
+- [x] Firmware: MegaHunt Windows flashing instructions
 - [ ] Firmware: smoke test on the prototype
 - [ ] Signal processing, calibration and tilt compensation
 - [ ] Test results, v1.0
