@@ -7,6 +7,10 @@ An HX711 24-bit ADC reads a single-point load cell, and an ADXL345 accelerometer
 that the scale stands level. When the tilt is large enough to affect the reading, the scale
 warns the operator, who levels it with the adjustable feet.
 
+<p align="center">
+  <img src="docs/images/prototype.png" width="65%" alt="Assembled thesis prototype with a weighing platform, LCD, and front-panel controls">
+</p>
+
 ## Features
 
 - Weighing range 0.03–12 kg with 1 g display resolution
@@ -15,7 +19,7 @@ warns the operator, who levels it with the adjustable feet.
 - 16×2 character LCD on the I2C bus
 - Custom two-layer PCB, mostly surface-mount
 - 3D-printed ABS enclosure with adjustable feet and a steel stiffening plate
-- 5 V power over a USB mini-B connector
+- 5 V USB power through a panel connector wired to the PCB
 
 ## Specifications
 
@@ -25,7 +29,7 @@ warns the operator, who levels it with the adjustable feet.
 | Maximum error        | ±2 g                                    |
 | Display resolution   | 1 g                                     |
 | Accuracy class       | III (GOST R 53228-2008, OIML R 76-1)    |
-| Power supply         | 5 V DC, USB mini-B                      |
+| Power supply         | 5 V DC, USB                             |
 | Operating conditions | +10…+25 °C, up to 80 % RH               |
 | Overall dimensions   | within 300 × 300 × 200 mm               |
 
@@ -46,6 +50,9 @@ The full list of requirements is in [docs/requirements.md](docs/requirements.md)
 
 The block diagram, schematic, bill of materials, pin assignment and PCB are in
 [hardware/](hardware/README.md).
+
+The [enclosure documentation](enclosure/README.md) includes the device assembly drawing,
+parts specification, STEP models, and STL files for printing.
 
 ## Project history
 
@@ -82,7 +89,7 @@ Folders are added as the corresponding part of the project is published.
 - [x] Block diagram
 - [x] Schematic and bill of materials
 - [x] PCB
-- [ ] Enclosure
+- [x] Enclosure
 - [ ] Firmware: GCC build and flashing tool
 - [ ] Firmware: drivers and application
 - [ ] Signal processing, calibration and tilt compensation
