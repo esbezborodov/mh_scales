@@ -43,5 +43,5 @@ static uint8_t _lcd_send(uint8_t data, uint8_t is_data) {
 	I2C_SetTargetAddress(I2C0, _lcd_addr, I2C_TargetAddressMode_7bit);
     I2C_SendBytes(I2C0, buf, sizeof(buf), I2C_DataEndCondition_Stop);
 	delay_ms(5);
-    return 1; //TODO: fix
+    return 1;
 }

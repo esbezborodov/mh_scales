@@ -10,12 +10,8 @@
 extern "C" {
 #endif
 
-#define LED_ON()  GPIOB->IODR |= GPIO_Pin_7;
-#define LED_OFF() GPIOB->IODR &= ~GPIO_Pin_7;
-#define LED_BLK() GPIOB->IODR ^= GPIO_Pin_7;
-
-extern bool tare_flag;
-extern bool zero_flag;
+#define LED_ON()  (GPIOB->BSRR = GPIO_Pin_7)
+#define LED_OFF() (GPIOB->BSRR = (uint32_t)GPIO_Pin_7 << 16)
 
 void hw_init(void);
 
@@ -23,4 +19,4 @@ void hw_init(void);
 }
 #endif
 
-#endif /* __HW_CONFIG_H__ */
+#endif

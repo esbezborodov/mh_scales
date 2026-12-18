@@ -3,10 +3,7 @@
 static int32_t zero_offset  = LOADCELL_ZERO_DEFAULT;
 static float   scale_factor = 1.0f / LOADCELL_COUNTS_PER_GRAM;
 
-/* Автоподстройка нуля (zero tracking).
- * zero_track_offset — накопленная коррекция ухода нуля (в отсчётах),
- * добавляется к zero_offset при расчёте веса. Хранится отдельно, т.к.
- * zero_offset перезаписывается из main каждый цикл. */
+/* Keep drift compensation separate from the active tare offset. */
 static int32_t zero_track_offset = 0;
 static int32_t zt_prev_avg       = 0;
 static uint8_t zt_prev_valid     = 0;
@@ -36,7 +33,6 @@ void filter_reset(void)
     fill_sum   = 0;
     is_full    = 0;
 
-    /* Новый ноль/тара -> начинаем автоподстройку нуля заново. */
     zero_track_offset = 0;
     zt_prev_valid     = 0;
 }
@@ -89,7 +85,6 @@ void zero_track_update(int32_t raw_value)
     float   w;
     float   aw;
 
-    /* Первое измерение после сброса — только запоминаем опорное значение. */
     if (!zt_prev_valid)
     {
         zt_prev_avg   = raw_value;
@@ -101,15 +96,12 @@ void zero_track_update(int32_t raw_value)
     if (d < 0) { d = -d; }
     zt_prev_avg = raw_value;
 
-    /* Показание заметно меняется (ставят/снимают груз) — ноль не трогаем. */
     if (d > stable_counts)
     {
         return;
     }
 
-    /* Устойчивое показание: если уход нуля в пределах полосы (<= 5 г),
-     * подтягиваем ноль так, чтобы на пустой платформе было ровно 0.
-     * Груз >= 10 г выходит за полосу и не обнуляется. */
+    /* Track drift only for stable readings near zero. */
     w  = get_weight(raw_value);
     aw = (w < 0.0f) ? -w : w;
 

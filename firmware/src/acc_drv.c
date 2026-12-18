@@ -2,12 +2,6 @@
 #include "mhscpu_i2c.h"
 #include "delay.h"
 
-// Experimental dataset
-// #define _ACC_X_HIGH (20)
-// #define _ACC_X_LOW (-10)
-// #define _ACC_Y_HIGH (5)
-// #define _ACC_Y_LOW (-5)
-
 #define _ACC_X_HIGH (30)
 #define _ACC_X_LOW (-30)
 #define _ACC_Y_HIGH (20)
@@ -46,7 +40,6 @@ void acc_calibrate(void) {
         y_sum += _read_axis(ADXL345_DATAY0_REG);
         delay_ms(1);
     }
-    // TODO: write to flash
     _x_offset = (int16_t)(x_sum / 100);
     _y_offset = (int16_t)(y_sum / 100);
 }

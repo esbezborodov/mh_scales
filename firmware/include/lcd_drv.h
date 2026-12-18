@@ -39,4 +39,4 @@ void lcd_setcursor(uint8_t col, uint8_t row);
 }
 #endif
 
-#endif /* __LCD_DRV_H__ */
+#endif
